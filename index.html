@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🔐 Cipher & Language Tool</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #acb6e5);
+      margin:0; padding:0; display:flex;
+      justify-content:center; align-items:center; min-height:100vh;
+    }
+    .container {
+      background: rgba(255,255,255,0.9);
+      padding:30px; border-radius:15px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+      max-width:500px; width:90%;
+    }
+    h2 { text-align:center; margin-bottom:20px; color:#333; }
+    label { font-weight:bold; margin-top:15px; display:block; }
+    textarea,input { width:100%; padding:10px;
+      margin-top:5px; font-size:16px; border:1px solid #ccc;
+      border-radius:8px;
+    }
+    .buttons { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+    .buttons button {
+      flex:1; padding:12px; font-size:16px;
+      background:#4a90e2; color:#fff; border:none;
+      border-radius:8px; cursor:pointer;
+      transition:background 0.3s;
+    }
+    .buttons button:hover { background:#357ab7; }
+    textarea#result { background:#f0f0f0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔐 Caesar Cipher & Language Tool</h2>
+    <label>Message:</label>
+    <textarea id="message" rows="3" placeholder="Type your message..."></textarea>
+    <label>Shift (for encryption/decryption):</label>
+    <input type="number" id="shift" value="3" />
+    <div class="buttons">
+      <button onclick="encrypt()">Encrypt 🔒</button>
+      <button onclick="decrypt()">Decrypt 🔓</button>
+      <button onclick="convertLanguage()">Language Switch 🌐</button>
+    </div>
+    <label>Result:</label>
+    <textarea id="result" rows="3" readonly></textarea>
+  </div>
+
+  <script>
+    const engToAr = {
+      q:'ض',w:'ص',e:'ث',r:'ق',t:'ف',y:'غ',u:'ع',i:'ه',o:'خ',p:'ح',
+      a:'ش',s:'س',d:'ي',f:'ب',g:'ل',h:'ا',j:'ت',k:'ن',l:'م',
+      z:'ئ',x:'ء',c:'ؤ',v:'ر',b:'لا',n:'ى',m:'ة'
+    };
+    const arToEng = Object.fromEntries(Object.entries(engToAr).map(([k,v])=>[v,k]));
+
+    function encrypt(){
+      const msg=document.getElementById("message").value;
+      const shift=parseInt(document.getElementById("shift").value)||0;
+      let res="";
+      for(let c of msg){
+        if(c.match(/[a-zA-Z]/)){
+          const base=c===c.toUpperCase()?65:97;
+          res+=String.fromCharCode((c.charCodeAt(0)-base+shift+26)%26+base);
+        } else res+=c;
+      }
+      document.getElementById("result").value=res;
+    }
+    function decrypt(){
+      const msg=document.getElementById("message").value;
+      const shift=parseInt(document.getElementById("shift").value)||0;
+      let res="";
+      for(let c of msg){
+        if(c.match(/[a-zA-Z]/)){
+          const base=c===c.toUpperCase()?65:97;
+          res+=String.fromCharCode((c.charCodeAt(0)-base-shift+26)%26+base);
+        } else res+=c;
+      }
+      document.getElementById("result").value=res;
+    }
+    function convertLanguage(){
+      const msg=document.getElementById("message").value;
+      let res="";
+      for(let c of msg){
+        const lower=c.toLowerCase();
+        if(engToAr[lower]) res+=engToAr[lower];
+        else if(arToEng[c]) res+=arToEng[c];
+        else res+=c;
+      }
+      document.getElementById("result").value=res;
+    }
+  </script>
+</body>
+</html>
+
+    
